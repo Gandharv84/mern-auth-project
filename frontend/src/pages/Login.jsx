@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import FormInput from "../components/FormInput";
 import AuthLayout from "../components/AuthLayout";
 import { loginUser } from "../services/authService";
 
 function Login() {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -38,11 +40,15 @@ function Login() {
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
 
-      setSuccessMessage("Login successful. Token stored in localStorage.");
+      setSuccessMessage("Login successful. Redirecting to dashboard...");
       setFormData({
         email: "",
         password: "",
       });
+
+      setTimeout(() => {
+        navigate("/dashboard");
+      }, 800);
     } catch (error) {
       setErrorMessage(error.response?.data?.message || "Login failed. Please try again.");
     } finally {
@@ -53,7 +59,7 @@ function Login() {
   return (
     <AuthLayout
       mode="login"
-      title="Sign In"
+      title="Log In to Your Account"
       subtitle="Sign in using your registered email and password."
       badge="Returning Member"
       errorMessage={errorMessage}
@@ -80,7 +86,10 @@ function Login() {
           />
 
           <button type="submit" className="auth-button" disabled={isLoading}>
-            {isLoading ? "Signing In..." : "Sign In"}
+            {isLoading ? "Logging In..." : "Log In"}
+          </button>
+          <button type="button" className="auth-button secondary" disabled={isLoading} onClick={() => setFormData({ email: "", password: "" })}>
+            Cancel  
           </button>
         </form>
     </AuthLayout>

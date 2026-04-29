@@ -36,27 +36,6 @@ function AuthLayout({
               </p>
             </div>
           </div>
-
-          <div className="ticks" />
-
-          <section id="next-steps">
-            <div id="docs">
-              <span className="icon" aria-hidden="true">
-                01
-              </span>
-              <h3>Account flow</h3>
-              <p>Sign up, sign in, and store the session token without changing your API flow.</p>
-            </div>
-            <div>
-              <span className="icon" aria-hidden="true">
-                02
-              </span>
-              <h3>Responsive UI</h3>
-              <p>The layout stacks cleanly on mobile while keeping the desktop hero experience.</p>
-            </div>
-          </section>
-
-          <div id="spacer" />
         </div>
       </section>
 
